@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quotegen"
+version = "1.0.0"
+description = "A command line quote generator"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "click>=8.0.0",
+    "rich>=13.0.0",
+    "pyperclip>=1.8.0",
+]
+
+[project.scripts]
+quotegen = "quotegen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
