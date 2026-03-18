@@ -5,6 +5,8 @@ A command line quote generator to inspire and motivate you, right from your term
 ## Features
 
 - 📚 Built-in collection of famous quotes
+- 📖 Bible verses with book and topic filtering
+- 🕌 Quran verses with surah and topic filtering
 - 💾 Save your favorite quotes locally
 - ✨ Add your own custom quotes
 - 🎨 Beautiful formatted output with Rich
@@ -76,6 +78,58 @@ quotegen fav
 ```bash
 quotegen add "Your custom quote here" "Author Name"
 quotegen add "Stay hungry, stay foolish" "Steve Jobs" -c motivation
+```
+
+## Bible Verses
+
+Get random Bible verses with optional filtering.
+
+```bash
+# Random verse
+quotegen bible
+
+# Filter by book
+quotegen bible --book Psalms
+quotegen bible -b John
+
+# Filter by topic
+quotegen bible --topic faith
+quotegen bible -t love
+
+# Combine filters
+quotegen bible -b Psalms -t trust --save --copy
+
+# List available books
+quotegen bible --list-books
+
+# List available topics
+quotegen bible --list-topics
+```
+
+## Quran Verses
+
+Get random Quran verses with optional filtering.
+
+```bash
+# Random verse
+quotegen quran
+
+# Filter by surah
+quotegen quran --surah Al-Baqarah
+quotegen quran -s "Ash-Sharh"
+
+# Filter by topic
+quotegen quran --topic patience
+quotegen quran -t faith
+
+# Combine filters
+quotegen quran -s Al-Baqarah -t patience --save --copy
+
+# List available surahs
+quotegen quran --list-surahs
+
+# List available topics
+quotegen quran --list-topics
 ```
 
 ## Categories

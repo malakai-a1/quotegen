@@ -1,0 +1,124 @@
+{
+  "verses": [
+    {
+      "text": "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",
+      "reference": "John 3:16",
+      "book": "John",
+      "chapter": 3,
+      "verse": 16,
+      "topics": ["love", "salvation", "faith"]
+    },
+    {
+      "text": "Trust in the LORD with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.",
+      "reference": "Proverbs 3:5-6",
+      "book": "Proverbs",
+      "chapter": 3,
+      "verse": 5,
+      "topics": ["trust", "guidance", "wisdom"]
+    },
+    {
+      "text": "I can do all things through Christ who strengthens me.",
+      "reference": "Philippians 4:13",
+      "book": "Philippians",
+      "chapter": 4,
+      "verse": 13,
+      "topics": ["strength", "faith", "courage"]
+    },
+    {
+      "text": "The LORD is my shepherd; I shall not want.",
+      "reference": "Psalm 23:1",
+      "book": "Psalms",
+      "chapter": 23,
+      "verse": 1,
+      "topics": ["comfort", "trust", "peace"]
+    },
+    {
+      "text": "Be strong and courageous. Do not be afraid; do not be discouraged, for the LORD your God will be with you wherever you go.",
+      "reference": "Joshua 1:9",
+      "book": "Joshua",
+      "chapter": 1,
+      "verse": 9,
+      "topics": ["courage", "strength", "faith"]
+    },
+    {
+      "text": "Love is patient, love is kind. It does not envy, it does not boast, it is not proud.",
+      "reference": "1 Corinthians 13:4",
+      "book": "1 Corinthians",
+      "chapter": 13,
+      "verse": 4,
+      "topics": ["love", "relationships", "patience"]
+    },
+    {
+      "text": "And we know that in all things God works for the good of those who love him, who have been called according to his purpose.",
+      "reference": "Romans 8:28",
+      "book": "Romans",
+      "chapter": 8,
+      "verse": 28,
+      "topics": ["hope", "purpose", "faith"]
+    },
+    {
+      "text": "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.",
+      "reference": "Philippians 4:6",
+      "book": "Philippians",
+      "chapter": 4,
+      "verse": 6,
+      "topics": ["anxiety", "prayer", "peace"]
+    },
+    {
+      "text": "In the beginning God created the heavens and the earth.",
+      "reference": "Genesis 1:1",
+      "book": "Genesis",
+      "chapter": 1,
+      "verse": 1,
+      "topics": ["creation", "faith"]
+    },
+    {
+      "text": "The LORD is my light and my salvation—whom shall I fear? The LORD is the stronghold of my life—of whom shall I be afraid?",
+      "reference": "Psalm 27:1",
+      "book": "Psalms",
+      "chapter": 27,
+      "verse": 1,
+      "topics": ["courage", "faith", "strength"]
+    },
+    {
+      "text": "Come to me, all you who are weary and burdened, and I will give you rest.",
+      "reference": "Matthew 11:28",
+      "book": "Matthew",
+      "chapter": 11,
+      "verse": 28,
+      "topics": ["rest", "peace", "comfort"]
+    },
+    {
+      "text": "But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control.",
+      "reference": "Galatians 5:22-23",
+      "book": "Galatians",
+      "chapter": 5,
+      "verse": 22,
+      "topics": ["spirituality", "character", "love"]
+    },
+    {
+      "text": "For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, plans to give you hope and a future.",
+      "reference": "Jeremiah 29:11",
+      "book": "Jeremiah",
+      "chapter": 29,
+      "verse": 11,
+      "topics": ["hope", "purpose", "future"]
+    },
+    {
+      "text": "Be completely humble and gentle; be patient, bearing with one another in love.",
+      "reference": "Ephesians 4:2",
+      "book": "Ephesians",
+      "chapter": 4,
+      "verse": 2,
+      "topics": ["humility", "patience", "love"]
+    },
+    {
+      "text": "Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.",
+      "reference": "Colossians 3:23",
+      "book": "Colossians",
+      "chapter": 3,
+      "verse": 23,
+      "topics": ["work", "diligence", "faith"]
+    }
+  ]
+}

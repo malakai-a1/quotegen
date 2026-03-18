@@ -1,0 +1,124 @@
+{
+  "verses": [
+    {
+      "text": "Indeed, with hardship comes ease.",
+      "reference": "Surah Ash-Sharh 94:6",
+      "surah": "Ash-Sharh",
+      "surah_number": 94,
+      "ayah": 6,
+      "topics": ["patience", "hardship", "hope"]
+    },
+    {
+      "text": "And He found you lost and guided you.",
+      "reference": "Surah Ad-Duhaa 93:7",
+      "surah": "Ad-Duhaa",
+      "surah_number": 93,
+      "ayah": 7,
+      "topics": ["guidance", "gratitude"]
+    },
+    {
+      "text": "So remember Me; I will remember you. And be grateful to Me and never deny Me.",
+      "reference": "Surah Al-Baqarah 2:152",
+      "surah": "Al-Baqarah",
+      "surah_number": 2,
+      "ayah": 152,
+      "topics": ["gratitude", "remembrance", "faith"]
+    },
+    {
+      "text": "Allah does not burden a soul beyond that it can bear.",
+      "reference": "Surah Al-Baqarah 2:286",
+      "surah": "Al-Baqarah",
+      "surah_number": 2,
+      "ayah": 286,
+      "topics": ["patience", "strength", "trust"]
+    },
+    {
+      "text": "And whoever puts their trust in Allah, then He will suffice him.",
+      "reference": "Surah At-Talaq 65:3",
+      "surah": "At-Talaq",
+      "surah_number": 65,
+      "ayah": 3,
+      "topics": ["trust", "faith"]
+    },
+    {
+      "text": "And it is He who created the heavens and the earth in six days.",
+      "reference": "Surah Hud 11:7",
+      "surah": "Hud",
+      "surah_number": 11,
+      "ayah": 7,
+      "topics": ["creation", "faith"]
+    },
+    {
+      "text": "Call upon Me, I will respond to you.",
+      "reference": "Surah Ghafir 40:60",
+      "surah": "Ghafir",
+      "surah_number": 40,
+      "ayah": 60,
+      "topics": ["prayer", "dua", "faith"]
+    },
+    {
+      "text": "Indeed, Allah is with those who are patient.",
+      "reference": "Surah Al-Baqarah 2:153",
+      "surah": "Al-Baqarah",
+      "surah_number": 2,
+      "ayah": 153,
+      "topics": ["patience", "faith", "strength"]
+    },
+    {
+      "text": "And We have certainly honored the children of Adam.",
+      "reference": "Surah Al-Isra 17:70",
+      "surah": "Al-Isra",
+      "surah_number": 17,
+      "ayah": 70,
+      "topics": ["dignity", "humanity"]
+    },
+    {
+      "text": "And speak to people good words.",
+      "reference": "Surah Al-Baqarah 2:83",
+      "surah": "Al-Baqarah",
+      "surah_number": 2,
+      "ayah": 83,
+      "topics": ["kindness", "speech", "character"]
+    },
+    {
+      "text": "The believers are but brothers, so make settlement between your brothers.",
+      "reference": "Surah Al-Hujurat 49:10",
+      "surah": "Al-Hujurat",
+      "surah_number": 49,
+      "ayah": 10,
+      "topics": ["unity", "brotherhood", "peace"]
+    },
+    {
+      "text": "And hold firmly to the rope of Allah all together and do not become divided.",
+      "reference": "Surah Al-Imran 3:103",
+      "surah": "Al-Imran",
+      "surah_number": 3,
+      "ayah": 103,
+      "topics": ["unity", "community", "faith"]
+    },
+    {
+      "text": "My mercy encompasses all things.",
+      "reference": "Surah Al-A'raf 7:156",
+      "surah": "Al-A'raf",
+      "surah_number": 7,
+      "ayah": 156,
+      "topics": ["mercy", "compassion"]
+    },
+    {
+      "text": "And be good to parents and relatives, orphans, the needy, the near neighbor, the distant neighbor.",
+      "reference": "Surah An-Nisa 4:36",
+      "surah": "An-Nisa",
+      "surah_number": 4,
+      "ayah": 36,
+      "topics": ["kindness", "family", "charity"]
+    },
+    {
+      "text": "Indeed, the most noble of you in the sight of Allah is the most righteous of you.",
+      "reference": "Surah Al-Hujurat 49:13",
+      "surah": "Al-Hujurat",
+      "surah_number": 49,
+      "ayah": 13,
+      "topics": ["righteousness", "equality", "piety"]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
+import random
 from .quotes import get_random_quote, format_quote
 from .storage import (
     save_favorite,
@@ -13,6 +14,12 @@ from .storage import (
     get_categories,
     get_authors,
     add_user_quote,
+    load_bible_verses,
+    load_quran_verses,
+    get_bible_books,
+    get_bible_topics,
+    get_quran_surahs,
+    get_quran_topics,
 )
 
 
@@ -111,6 +118,248 @@ def fav(category, author):
         )
 
     console.print(table)
+
+
+@main.command()
+@click.option("--book", "-b", help="Filter by Bible book (e.g., Genesis, Psalms, John)")
+@click.option("--topic", "-t", help="Filter by topic (e.g., faith, love, courage)")
+@click.option("--save", "-s", is_flag=True, help="Save the verse to favorites")
+@click.option("--copy", is_flag=True, help="Copy the verse to clipboard")
+@click.option("--list-books", is_flag=True, help="List all available Bible books")
+@click.option("--list-topics", is_flag=True, help="List all available topics")
+def bible(book, topic, save, copy, list_books, list_topics):
+    """Get a random Bible verse.
+
+    Filter by book or topic to find specific verses.
+    """
+    if list_books:
+        show_bible_books()
+        return
+
+    if list_topics:
+        show_bible_topics()
+        return
+
+    show_bible_verse(book=book, topic=topic, save=save, copy=copy)
+
+
+@main.command()
+@click.option("--surah", "-s", help="Filter by Surah name (e.g., Al-Baqarah, Ya-Sin)")
+@click.option("--topic", "-t", help="Filter by topic (e.g., faith, patience, mercy)")
+@click.option("--save", is_flag=True, help="Save the verse to favorites")
+@click.option("--copy", is_flag=True, help="Copy the verse to clipboard")
+@click.option("--list-surahs", is_flag=True, help="List all available Surahs")
+@click.option("--list-topics", is_flag=True, help="List all available topics")
+def quran(surah, topic, save, copy, list_surahs, list_topics):
+    """Get a random Quran verse.
+
+    Filter by surah or topic to find specific verses.
+    """
+    if list_surahs:
+        show_quran_surahs()
+        return
+
+    if list_topics:
+        show_quran_topics()
+        return
+
+    show_quran_verse(surah=surah, topic=topic, save=save, copy=copy)
+
+
+def show_bible_verse(book=None, topic=None, save=False, copy=False):
+    """Display a random Bible verse."""
+    verses = load_bible_verses()
+
+    if not verses:
+        console.print("[red]No Bible verses available.[/red]")
+        raise SystemExit(1)
+
+    # Filter by book if specified
+    if book:
+        book_lower = book.lower()
+        verses = [
+            v for v in verses
+            if book_lower in v.get("book", "").lower()
+        ]
+
+    # Filter by topic if specified
+    if topic:
+        topic_lower = topic.lower()
+        verses = [
+            v for v in verses
+            if topic_lower in [t.lower() for t in v.get("topics", [])]
+        ]
+
+    if not verses:
+        if book and topic:
+            console.print(f"[red]No verses found for book '{book}' and topic '{topic}'.[/red]")
+        elif book:
+            console.print(f"[red]No verses found for book '{book}'.[/red]")
+        else:
+            console.print(f"[red]No verses found for topic '{topic}'.[/red]")
+        console.print("[dim]Try --list-books or --list-topics to see available options.[/dim]")
+        raise SystemExit(1)
+
+    verse = random.choice(verses)
+
+    # Display the verse
+    text = verse.get("text", "")
+    reference = verse.get("reference", "")
+    topics = verse.get("topics", [])
+
+    panel = Panel(
+        f'[italic]"{text}"[/italic]\n\n— [bold]{reference}[/bold]',
+        title="Bible Verse",
+        subtitle=", ".join(topics) if topics else None,
+        border_style="green"
+    )
+    console.print(panel)
+
+    if save:
+        verse_copy = {
+            "text": text,
+            "author": reference,
+            "category": f"Bible - {verse.get('book', '')}"
+        }
+        if save_favorite(verse_copy):
+            console.print("[green]✓ Verse saved to favorites![/green]")
+        else:
+            console.print("[yellow]Verse already in favorites.[/yellow]")
+
+    if copy:
+        try:
+            pyperclip.copy(f'"{text}" — {reference}')
+            console.print("[green]✓ Verse copied to clipboard![/green]")
+        except Exception:
+            console.print("[red]Could not copy to clipboard.[/red]")
+
+
+def show_quran_verse(surah=None, topic=None, save=False, copy=False):
+    """Display a random Quran verse."""
+    verses = load_quran_verses()
+
+    if not verses:
+        console.print("[red]No Quran verses available.[/red]")
+        raise SystemExit(1)
+
+    # Filter by surah if specified
+    if surah:
+        surah_lower = surah.lower()
+        verses = [
+            v for v in verses
+            if surah_lower in v.get("surah", "").lower()
+        ]
+
+    # Filter by topic if specified
+    if topic:
+        topic_lower = topic.lower()
+        verses = [
+            v for v in verses
+            if topic_lower in [t.lower() for t in v.get("topics", [])]
+        ]
+
+    if not verses:
+        if surah and topic:
+            console.print(f"[red]No verses found for surah '{surah}' and topic '{topic}'.[/red]")
+        elif surah:
+            console.print(f"[red]No verses found for surah '{surah}'.[/red]")
+        else:
+            console.print(f"[red]No verses found for topic '{topic}'.[/red]")
+        console.print("[dim]Try --list-surahs or --list-topics to see available options.[/dim]")
+        raise SystemExit(1)
+
+    verse = random.choice(verses)
+
+    # Display the verse
+    text = verse.get("text", "")
+    reference = verse.get("reference", "")
+    topics = verse.get("topics", [])
+
+    panel = Panel(
+        f'[italic]"{text}"[/italic]\n\n— [bold]{reference}[/bold]',
+        title="Quran Verse",
+        subtitle=", ".join(topics) if topics else None,
+        border_style="yellow"
+    )
+    console.print(panel)
+
+    if save:
+        verse_copy = {
+            "text": text,
+            "author": reference,
+            "category": f"Quran - {verse.get('surah', '')}"
+        }
+        if save_favorite(verse_copy):
+            console.print("[green]✓ Verse saved to favorites![/green]")
+        else:
+            console.print("[yellow]Verse already in favorites.[/yellow]")
+
+    if copy:
+        try:
+            pyperclip.copy(f'"{text}" — {reference}')
+            console.print("[green]✓ Verse copied to clipboard![/green]")
+        except Exception:
+            console.print("[red]Could not copy to clipboard.[/red]")
+
+
+def show_bible_books():
+    """Display all available Bible books."""
+    books = get_bible_books()
+
+    if not books:
+        console.print("[yellow]No Bible books available.[/yellow]")
+        return
+
+    console.print(Panel(
+        "\n".join(f"• {book}" for book in books),
+        title="Available Bible Books",
+        border_style="green"
+    ))
+
+
+def show_bible_topics():
+    """Display all available Bible topics."""
+    topics = get_bible_topics()
+
+    if not topics:
+        console.print("[yellow]No Bible topics available.[/yellow]")
+        return
+
+    console.print(Panel(
+        "\n".join(f"• {topic}" for topic in topics),
+        title="Available Bible Topics",
+        border_style="green"
+    ))
+
+
+def show_quran_surahs():
+    """Display all available Quran surahs."""
+    surahs = get_quran_surahs()
+
+    if not surahs:
+        console.print("[yellow]No Quran surahs available.[/yellow]")
+        return
+
+    console.print(Panel(
+        "\n".join(f"• {surah}" for surah in surahs),
+        title="Available Quran Surahs",
+        border_style="yellow"
+    ))
+
+
+def show_quran_topics():
+    """Display all available Quran topics."""
+    topics = get_quran_topics()
+
+    if not topics:
+        console.print("[yellow]No Quran topics available.[/yellow]")
+        return
+
+    console.print(Panel(
+        "\n".join(f"• {topic}" for topic in topics),
+        title="Available Quran Topics",
+        border_style="yellow"
+    ))
 
 
 def show_quote(category=None, author=None, save=False, copy=False):
