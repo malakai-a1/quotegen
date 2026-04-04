@@ -1,6 +1,7 @@
 """File handling for quotes and favorites."""
 
 import json
+from importlib import resources
 from pathlib import Path
 
 
@@ -12,9 +13,14 @@ def get_data_dir() -> Path:
     return home_data
 
 
-def get_default_quotes_path() -> Path:
-    """Get path to default quotes file."""
-    return Path(__file__).parent.parent / "quotes" / "default_quotes.json"
+def _load_package_json(filename: str) -> dict:
+    """Load JSON shipped in ``quote_gen.data`` (works in regular and editable installs)."""
+    root = resources.files("quote_gen.data")
+    path = root.joinpath(filename)
+    if not path.is_file():
+        return {}
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
 
 
 def get_favorites_path() -> Path:
@@ -50,7 +56,7 @@ def load_all_quotes() -> list[dict]:
     all_quotes = []
 
     # Load default quotes
-    default_data = load_json_file(get_default_quotes_path())
+    default_data = _load_package_json("default_quotes.json") or {"quotes": []}
     all_quotes.extend(default_data.get("quotes", []))
 
     # Load user quotes
@@ -121,25 +127,15 @@ def get_authors() -> list[str]:
     return sorted(authors)
 
 
-def get_bible_verses_path() -> Path:
-    """Get path to Bible verses file."""
-    return Path(__file__).parent.parent / "quotes" / "bible_verses.json"
-
-
-def get_quran_verses_path() -> Path:
-    """Get path to Quran verses file."""
-    return Path(__file__).parent.parent / "quotes" / "quran_verses.json"
-
-
 def load_bible_verses() -> list[dict]:
     """Load all Bible verses."""
-    bible_data = load_json_file(get_bible_verses_path())
+    bible_data = _load_package_json("bible_verses.json") or {"verses": []}
     return bible_data.get("verses", [])
 
 
 def load_quran_verses() -> list[dict]:
     """Load all Quran verses."""
-    quran_data = load_json_file(get_quran_verses_path())
+    quran_data = _load_package_json("quran_verses.json") or {"verses": []}
     return quran_data.get("verses", [])
 
 

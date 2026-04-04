@@ -1,4 +1,4 @@
-"""CLI entry point for quotegen."""
+"""CLI entry point for QuoteGen."""
 
 import click
 import pyperclip

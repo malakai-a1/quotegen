@@ -15,7 +15,10 @@ dependencies = [
 ]
 
 [project.scripts]
-quotegen = "quotegen.cli:main"
+quotegen = "quote_gen.cli:main"
 
 [tool.setuptools.packages.find]
-where = ["."]
+where = ["src"]
+
+[tool.setuptools.package-data]
+quote_gen = ["data/*.json"]
